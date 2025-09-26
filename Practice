@@ -1,3 +1,7 @@
+
+                              #PUSH,POP,PEEK#
+1)Static:
+
 #include<iostream>
 using namespace std;
 class stack
@@ -49,3 +53,73 @@ int main()
     cout << "Top element after pop is " << s.peek() << endl;
     return 0;
 }
+
+2)Dynamic:
+
+#include<iostream>
+using namespace std;
+class stack
+{
+    int *arr;
+    int top;
+    int max;
+public:
+stack(int size)
+{
+    arr= new int[size];
+    max= size;
+    top= -1;
+}
+bool push(int x)
+{
+    if (top==max-1)
+    {
+        cout<<"Overflow dumass!!"<<endl;
+    }
+    arr[++top]=x;
+    return true;
+}
+int pop()
+{
+    if(top==-1){
+        cout<<"Under-Flow bro!!";
+        return -1;
+    }
+    return arr[top--];
+}
+int peek()
+{
+    if(top==-1)
+    {
+        cout<<"Empty bitch"<<endl;
+        return -1;
+    }
+    return arr[top];
+}
+};
+int main()
+{ 
+    int Stacksize;
+    cout<<"Enter the size for the arrey:";
+    cin>>Stacksize;
+    stack s(Stacksize);
+    int a;
+    char choice;
+
+    do {
+        cout << "Enter the value you want to push: "<<endl;
+        cin >> a;
+
+        if (s.push(a)) {
+            cout << "Pushed: " << a << endl;
+        }
+
+        cout << "Do you want to push another element? (y/n): ";
+        cin >> choice;
+
+    } while (choice == 'y' || choice == 'Y');
+
+    cout << "PEEKed:"<<s.peek()<<endl;
+    return 0; 
+}
+
