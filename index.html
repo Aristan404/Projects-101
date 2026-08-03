@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aristan Ranjan Singh | AI & Software Engineering Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --card-bg: #161f30;
+            --card-hover: #1e2a40;
+            --accent-color: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #243248;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            padding: 4rem 1rem 3rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent-glow);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+
+        /* General Sections */
+        section {
+            margin: 3.5rem 0;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 0.25rem;
+        }
+
+        .about-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.7;
+        }
+
+        .about-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Grid & Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+            background-color: var(--card-hover);
+        }
+
+        .card-header h3 {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: rgba(148, 163, 184, 0.1);
+            color: var(--accent-color);
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-category {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 10px;
+        }
+
+        .skill-category h4 {
+            color: var(--accent-color);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-list {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .skill-list li {
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: var(--accent-color);
+        }
+
+        /* Credentials / Education */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .timeline-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .timeline-org {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer & Contact */
+        footer {
+            text-align: center;
+            padding: 3rem 0 1rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-link {
+            color: var(--text-primary);
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-link:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.1rem; }
+            .nav-links { display: none; }
+            .timeline-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="#" class="nav-brand">ARS</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#credentials">Certifications</a></li>
+            </ul>
+        </nav>
+
+        <header>
+            <h1>Aristan Ranjan Singh</h1>
+            <p class="subtitle">Computer Science Undergraduate & Co-Founder at Zeropoint Studios</p>
+            <div class="status-badge">
+                <span class="pulse-dot"></span> Currently Building: AI Fluency Portfolio
+            </div>
+        </header>
+
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-card">
+                <p class="about-text">
+                    I am a Computer Science student at the <span class="highlight">School of Technology Management & Engineering (STME), NMIMS</span>. My technical focus lies at the intersection of practical machine learning, computer vision, embedded hardware engineering, and desktop software development.
+                </p>
+                <p class="about-text">
+                    As Co-Founder at <span class="highlight">Zeropoint Studios</span>, I oversee software systems, command center infrastructure, and technological innovation. I am actively expanding my AI domain knowledge through real-world deployment of end-to-end portfolios and financial algorithms.
+                </p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Featured Engineering Projects</h2>
+            <div class="grid">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>SPO+ AI Portfolio Manager</h3>
+                        <p class="card-subtitle">Financial AI / PyTorch</p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            An intelligent asset allocation engine using Smart Predict-then-Optimize (SPO+) loss formulations. Evaluates historical financial data via <code>yfinance</code> to optimize equity portfolios across NSE, LSE, and US equity markets.
+                        </p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">yfinance</span>
+                        <span class="tag">Optimization</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>CV Focus & Object Identifier</h3>
+                        <p class="card-subtitle">Computer Vision / Embedded Systems</p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Integrated eye-tracking focus monitoring using MediaPipe Face Mesh combined with a hardware-triggered object identifier using Python OpenCV and an Arduino Nano micro-controller.
+                        </p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">MediaPipe</span>
+                        <span class="tag">Arduino Nano</span>
+                        <span class="tag">Hardware I/O</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Space Flappy Rocket Engine</h3>
+                        <p class="card-subtitle">Desktop Software / Game Dev</p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            An outer-space themed arcade game written in pure Java using the Swing framework. Features persistent high-score tracking via Java File I/O and custom rendering pipelines.
+                        </p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Swing</span>
+                        <span class="tag">File I/O</span>
+                        <span class="tag">OOP</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>AI & Machine Learning</h4>
+                    <ul class="skill-list">
+                        <li>PyTorch / Deep Learning</li>
+                        <li>Predict-then-Optimize (SPO+)</li>
+                        <li>Financial Data Analysis</li>
+                        <li>Model Fine-tuning</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Computer Vision & IoT</h4>
+                    <ul class="skill-list">
+                        <li>OpenCV</li>
+                        <li>MediaPipe Face Mesh</li>
+                        <li>Arduino Nano / Microcontrollers</li>
+                        <li>Real-time Sensor Processing</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Software & Engineering</h4>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>Java & Swing UI</li>
+                        <li>C++ / Embedded C</li>
+                        <li>HTML5 / CSS3</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Core Computer Science</h4>
+                    <ul class="skill-list">
+                        <li>Theory of Computation</li>
+                        <li>Data Structures & Algorithms</li>
+                        <li>Object-Oriented Design</li>
+                        <li>Version Control (Git)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="credentials">
+            <h2 class="section-title">Education & Credentials</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">B.Tech in Computer Science Engineering</span>
+                        <span class="timeline-date">In Progress</span>
+                    </div>
+                    <p class="timeline-org">School of Technology Management & Engineering (STME), NMIMS</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">CodeVengers 1.0 Bootcamp Certification</span>
+                        <span class="timeline-date">Issued Oct 2024</span>
+                    </div>
+                    <p class="timeline-org">Issued by TechCider Club</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Co-Founder & Tech Lead</span>
+                        <span class="timeline-date">Active</span>
+                    </div>
+                    <p class="timeline-org">Zeropoint Studios</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <div class="social-links">
+                <a href="https://linkedin.com" target="_blank" class="btn-link">LinkedIn Profile</a>
+                <a href="https://github.com" target="_blank" class="btn-link">GitHub</a>
+            </div>
+            <p>&copy; Aristan Ranjan Singh. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
